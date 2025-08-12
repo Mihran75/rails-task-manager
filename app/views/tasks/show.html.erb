@@ -1,0 +1,40 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <%= link_to "← Retour aux tâches", tasks_path, class: "btn btn-outline-secondary" %>
+  <div>
+    <%= link_to "Modifier", edit_task_path(@task), class: "btn btn-primary" %>
+    <%= link_to "Supprimer", task_path(@task), method: :delete,
+                class: "btn btn-danger",
+                confirm: "Êtes-vous sûr de vouloir supprimer cette tâche ?" %>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <h1 class="card-title"><%= @task.title %></h1>
+      <% if @task.completed %>
+        <span class="badge bg-success fs-6">
+          <i class="fas fa-check me-1"></i>Terminée
+        </span>
+      <% else %>
+        <span class="badge bg-warning fs-6">
+          <i class="far fa-clock me-1"></i>En cours
+        </span>
+      <% end %>
+    </div>
+
+    <% if @task.details.present? %>
+      <p class="card-text"><%= simple_format(@task.details) %></p>
+    <% else %>
+      <p class="text-muted fst-italic">Aucun détail fourni.</p>
+    <% end %>
+
+    <hr>
+    <small class="text-muted">
+      Créée le <%= @task.created_at.strftime("%d/%m/%Y à %H:%M") %>
+      <% if @task.updated_at != @task.created_at %>
+        • Modifiée le <%= @task.updated_at.strftime("%d/%m/%Y à %H:%M") %>
+      <% end %>
+    </small>
+  </div>
+</div>

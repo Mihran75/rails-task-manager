@@ -7,3 +7,16 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+
+tasks = [
+  { title: "Laundry", details: "Do not mix colors!", completed: false },
+  { title: "Studying", details: "A lot of flashcards to do", completed: true }
+]
+
+tasks.each do |task_attrs|
+  Task.find_or_create_by!(title: task_attrs[:title]) do |task|
+    task.details = task_attrs[:details]
+    task.completed = task_attrs[:completed]
+  end
+end
